@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow Lite</title>
+    <meta
+      name="description"
+      content="TaskFlow Lite is a browser-based task manager with local persistence and a clean interface."
+    />
+    <link rel="stylesheet" href="./styles/main.css" />
+    <link rel="stylesheet" href="./styles/utilities.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">TaskFlow Lite</p>
+          <h1>Your client-side task management solution</h1>
+          <p class="hero-copy">
+            Capture ideas, track progress, and stay focused without leaving the browser.
+          </p>
+        </div>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">
+          🌙
+        </button>
+      </header>
+
+      <main class="card">
+        <form id="task-form" class="task-form" novalidate>
+          <label class="sr-only" for="task-input">New task</label>
+          <input
+            id="task-input"
+            name="task"
+            type="text"
+            maxlength="120"
+            placeholder="What do you need to do?"
+            autocomplete="off"
+          />
+          <button class="btn btn-primary" type="submit">Add Task</button>
+        </form>
+        <p id="validation-message" class="validation-message" aria-live="polite"></p>
+
+        <section class="toolbar" aria-label="Task controls">
+          <div class="filter-group" role="group" aria-label="Filter tasks">
+            <button class="filter-btn active" type="button" data-filter="all">All</button>
+            <button class="filter-btn" type="button" data-filter="active">Active</button>
+            <button class="filter-btn" type="button" data-filter="completed">Completed</button>
+          </div>
+          <button id="clear-completed" class="btn btn-secondary" type="button">Clear completed</button>
+        </section>
+
+        <section class="stats" aria-label="Task statistics">
+          <div class="stat-card">
+            <strong id="total-count">0</strong>
+            <span>Total</span>
+          </div>
+          <div class="stat-card">
+            <strong id="active-count">0</strong>
+            <span>Active</span>
+          </div>
+          <div class="stat-card">
+            <strong id="completed-count">0</strong>
+            <span>Completed</span>
+          </div>
+        </section>
+
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
